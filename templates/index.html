@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Lemon - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+        header {
+            background: #495E57;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav {
+            background: #333;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0 1rem;
+        }
+        nav a:hover {
+            color: #F4CE14;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #495E57;
+            margin-bottom: 1rem;
+        }
+        .api-section {
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-left: 4px solid #F4CE14;
+        }
+        .api-endpoint {
+            font-family: monospace;
+            background: #333;
+            color: #F4CE14;
+            padding: 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍋 Little Lemon Restaurant</h1>
+        <p>Back-End Developer Capstone Project</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/api/about/">About</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+    
+    <div class="container">
+        <h1>Welcome to Little Lemon API</h1>
+        <p>This is a Django-based REST API for the Little Lemon restaurant, featuring table booking and menu management.</p>
+        
+        <div class="api-section">
+            <h2>🔗 Available API Endpoints</h2>
+            
+            <h3>Authentication</h3>
+            <p><span class="api-endpoint">POST /auth/users/</span> - Register new user</p>
+            <p><span class="api-endpoint">POST /auth/token/login/</span> - Login and get token</p>
+            <p><span class="api-endpoint">POST /auth/token/logout/</span> - Logout</p>
+            
+            <h3>Menu API</h3>
+            <p><span class="api-endpoint">GET /api/menu/</span> - List all menu items</p>
+            <p><span class="api-endpoint">POST /api/menu/</span> - Create menu item (auth required)</p>
+            <p><span class="api-endpoint">GET /api/menu/{id}/</span> - Get single menu item</p>
+            
+            <h3>Booking API</h3>
+            <p><span class="api-endpoint">GET /api/bookings/</span> - List all bookings (auth required)</p>
+            <p><span class="api-endpoint">POST /api/bookings/</span> - Create booking (auth required)</p>
+            <p><span class="api-endpoint">GET /api/bookings/{id}/</span> - Get single booking</p>
+            <p><span class="api-endpoint">PUT /api/bookings/{id}/</span> - Update booking</p>
+            <p><span class="api-endpoint">DELETE /api/bookings/{id}/</span> - Delete booking</p>
+            
+            <h3>User Registration</h3>
+            <p><span class="api-endpoint">POST /api/registration/</span> - Register new user</p>
+        </div>
+        
+        <div class="api-section">
+            <h2>📋 Features</h2>
+            <ul>
+                <li>✅ Static HTML content served by Django</li>
+                <li>✅ RESTful API for menu and bookings</li>
+                <li>✅ User authentication with token-based auth</li>
+                <li>✅ Full CRUD operations on bookings</li>
+                <li>✅ Unit tests included</li>
+                <li>✅ MySQL/SQLite database support</li>
+            </ul>
+        </div>
+        
+        <div class="api-section">
+            <h2>🧪 Testing with Insomnia</h2>
+            <p>1. Register a user: <code>POST /auth/users/</code></p>
+            <p>2. Login: <code>POST /auth/token/login/</code></p>
+            <p>3. Copy the token from response</p>
+            <p>4. Add header: <code>Authorization: Token YOUR_TOKEN</code></p>
+            <p>5. Test the protected endpoints</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Little Lemon Restaurant - Capstone Project</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,194 @@
+================================================================================
+           GUIDE D'INSTALLATION - LITTLE LEMON CAPSTONE PROJECT
+================================================================================
+
+📦 PRÉREQUIS
+------------
+- Python 3.8 ou supérieur
+- pip (gestionnaire de paquets Python)
+- Git
+
+
+🚀 INSTALLATION (5 ÉTAPES)
+==========================
+
+ÉTAPE 1 : Cloner le dépôt
+--------------------------
+git clone https://github.com/votre-username/capstone_project.git
+cd capstone_project
+
+
+ÉTAPE 2 : Installer les dépendances
+------------------------------------
+pip install django djangorestframework djoser
+
+
+ÉTAPE 3 : Créer la base de données
+-----------------------------------
+python manage.py makemigrations
+python manage.py migrate
+
+
+ÉTAPE 4 : Créer un superutilisateur (optionnel)
+-----------------------------------------------
+python manage.py createsuperuser
+
+Suivez les instructions à l'écran.
+
+
+ÉTAPE 5 : Lancer le serveur
+----------------------------
+python manage.py runserver
+
+
+✅ ACCÉDER À L'APPLICATION
+==========================
+
+Ouvrez votre navigateur :
+
+- Page d'accueil : http://127.0.0.1:8000/
+- Admin Django : http://127.0.0.1:8000/admin/
+
+
+🧪 TESTER L'API AVEC INSOMNIA
+==============================
+
+1. INSCRIPTION
+   POST http://127.0.0.1:8000/auth/users/
+   Body (JSON):
+   {
+     "username": "testuser",
+     "email": "test@test.com",
+     "password": "testpass123"
+   }
+
+2. CONNEXION
+   POST http://127.0.0.1:8000/auth/token/login/
+   Body (JSON):
+   {
+     "username": "testuser",
+     "password": "testpass123"
+   }
+   
+   Copiez le token de la réponse.
+
+3. TESTER LES ENDPOINTS PROTÉGÉS
+   Ajoutez ce header à toutes les requêtes :
+   Authorization: Token VOTRE_TOKEN_ICI
+
+4. CRÉER UNE RÉSERVATION
+   POST http://127.0.0.1:8000/api/bookings/
+   Header: Authorization: Token VOTRE_TOKEN_ICI
+   Body (JSON):
+   {
+     "name": "John Doe",
+     "no_of_guests": 4,
+     "booking_date": "2024-12-31T19:00:00Z"
+   }
+
+5. LISTER LES RÉSERVATIONS
+   GET http://127.0.0.1:8000/api/bookings/
+   Header: Authorization: Token VOTRE_TOKEN_ICI
+
+
+📊 LANCER LES TESTS UNITAIRES
+==============================
+
+python manage.py test
+
+Vous devriez voir tous les tests passer (OK).
+
+
+📝 ENDPOINTS DISPONIBLES
+========================
+
+Voir le fichier README.txt pour la liste complète des endpoints.
+
+
+🗄️ CONFIGURATION MYSQL (Optionnel)
+===================================
+
+Par défaut, le projet utilise SQLite.
+
+Pour utiliser MySQL :
+
+1. Installer le client MySQL :
+   pip install mysqlclient
+
+2. Créer une base de données :
+   mysql -u root -p
+   CREATE DATABASE littlelemon;
+   EXIT;
+
+3. Modifier settings.py :
+   DATABASES = {
+       'default': {
+           'ENGINE': 'django.db.backends.mysql',
+           'NAME': 'littlelemon',
+           'USER': 'root',
+           'PASSWORD': 'votre_mot_de_passe',
+           'HOST': 'localhost',
+           'PORT': '3306',
+       }
+   }
+
+4. Relancer les migrations :
+   python manage.py makemigrations
+   python manage.py migrate
+
+
+📦 POUR SOUMETTRE SUR GITHUB
+=============================
+
+1. Créer un nouveau dépôt sur GitHub
+
+2. Initialiser Git (si pas déjà fait) :
+   git init
+   git add .
+   git commit -m "Initial commit - Capstone project"
+
+3. Lier au dépôt distant :
+   git remote add origin https://github.com/votre-username/capstone_project.git
+
+4. Pousser le code :
+   git push -u origin main
+
+
+⚠️ FICHIERS À NE PAS OUBLIER
+=============================
+
+Assurez-vous que ces fichiers sont dans votre dépôt :
+
+✓ README.md          - Documentation complète
+✓ README.txt         - Chemins d'API pour peer review
+✓ requirements.txt   - Dépendances
+✓ .gitignore         - Fichiers à ignorer
+✓ manage.py          - Script Django
+✓ Tous les fichiers Python
+
+
+✅ CHECKLIST PEER REVIEW
+========================
+
+Le projet doit avoir :
+
+✓ Application web Django avec contenu HTML statique
+✓ Code déposé dans un dépôt Git
+✓ Backend connecté à une base de données
+✓ API de menu implémentée
+✓ API de réservation de table implémentée
+✓ Enregistrement et authentification des utilisateurs
+✓ Tests unitaires
+✓ API testable avec Insomnia REST
+
+
+🎯 POUR LES ÉVALUATEURS
+========================
+
+1. Clonez le dépôt
+2. Suivez les étapes d'installation ci-dessus
+3. Testez les endpoints listés dans README.txt
+4. Vérifiez que tous les tests passent
+
+
+================================================================================

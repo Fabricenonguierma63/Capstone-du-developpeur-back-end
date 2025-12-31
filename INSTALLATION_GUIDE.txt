@@ -1,0 +1,266 @@
+================================================================================
+         GUIDE D'INSTALLATION - LITTLE LEMON CAPSTONE PROJECT
+================================================================================
+
+📦 PROJET : API Restaurant avec Django REST Framework
+🎯 OBJECTIF : Évaluation par les pairs (Peer Review)
+
+================================================================================
+                          INSTALLATION RAPIDE
+================================================================================
+
+ÉTAPE 1 : Cloner le projet
+---------------------------
+git clone <votre-url-github>
+cd capstone_project
+
+
+ÉTAPE 2 : Installer les dépendances
+------------------------------------
+pip install django djangorestframework
+
+
+ÉTAPE 3 : Créer la base de données
+-----------------------------------
+python manage.py makemigrations
+python manage.py migrate
+
+
+ÉTAPE 4 : Créer un superutilisateur
+------------------------------------
+python manage.py createsuperuser
+
+Remplissez :
+- Username: admin
+- Email: admin@example.com
+- Password: admin123
+
+
+ÉTAPE 5 : Lancer le serveur
+----------------------------
+python manage.py runserver
+
+✅ Le serveur démarre sur : http://127.0.0.1:8000/
+
+
+ÉTAPE 6 : Tester l'API
+-----------------------
+Ouvrez votre navigateur :
+- http://127.0.0.1:8000/ (Page d'accueil)
+- http://127.0.0.1:8000/admin/ (Interface admin)
+- http://127.0.0.1:8000/api/menu/ (API Menu)
+- http://127.0.0.1:8000/api/bookings/ (API Réservations)
+
+
+================================================================================
+                         TESTS UNITAIRES
+================================================================================
+
+Exécuter tous les tests :
+--------------------------
+python manage.py test
+
+✅ Vous verrez :
+   - Tests pour Menu API
+   - Tests pour Booking API
+   - Tests pour Registration
+   - Tests pour Authentication
+
+
+================================================================================
+                     TESTER AVEC INSOMNIA / POSTMAN
+================================================================================
+
+ÉTAPE 1 : S'inscrire (Register)
+--------------------------------
+POST http://127.0.0.1:8000/api/registration/
+Content-Type: application/json
+
+Body :
+{
+  "username": "testuser",
+  "password": "testpass123",
+  "email": "test@example.com"
+}
+
+
+ÉTAPE 2 : Obtenir un token (Login)
+-----------------------------------
+POST http://127.0.0.1:8000/api-token-auth/
+Content-Type: application/json
+
+Body :
+{
+  "username": "testuser",
+  "password": "testpass123"
+}
+
+Réponse :
+{
+  "token": "9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b"
+}
+
+⚠️ COPIEZ CE TOKEN !
+
+
+ÉTAPE 3 : Créer un item du menu
+--------------------------------
+POST http://127.0.0.1:8000/api/menu/
+Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b
+Content-Type: application/json
+
+Body :
+{
+  "title": "Pizza Margherita",
+  "price": 12.99,
+  "inventory": 10
+}
+
+
+ÉTAPE 4 : Voir tous les items du menu
+--------------------------------------
+GET http://127.0.0.1:8000/api/menu/
+Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b
+
+
+ÉTAPE 5 : Créer une réservation
+--------------------------------
+POST http://127.0.0.1:8000/api/bookings/
+Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b
+Content-Type: application/json
+
+Body :
+{
+  "name": "John Doe",
+  "no_of_guests": 4,
+  "booking_date": "2024-12-31T19:00:00Z"
+}
+
+
+ÉTAPE 6 : Voir toutes les réservations
+---------------------------------------
+GET http://127.0.0.1:8000/api/bookings/
+Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b
+
+
+================================================================================
+                        ENDPOINTS DISPONIBLES
+================================================================================
+
+AUTHENTIFICATION :
+- POST /api/registration/          → Créer un compte
+- POST /api-token-auth/            → Obtenir un token
+
+MENU API :
+- GET    /api/menu/                → Liste des items
+- POST   /api/menu/                → Créer un item
+- GET    /api/menu/{id}/           → Détails d'un item
+- PUT    /api/menu/{id}/           → Modifier un item
+- DELETE /api/menu/{id}/           → Supprimer un item
+
+BOOKINGS API :
+- GET    /api/bookings/            → Liste des réservations
+- POST   /api/bookings/            → Créer une réservation
+- GET    /api/bookings/{id}/       → Détails d'une réservation
+- PUT    /api/bookings/{id}/       → Modifier une réservation
+- DELETE /api/bookings/{id}/       → Supprimer une réservation
+
+
+================================================================================
+                      CRITÈRES D'ÉVALUATION
+================================================================================
+
+✅ Django sert du contenu HTML statique
+✅ Projet dans un dépôt Git
+✅ Backend connecté à une base de données
+✅ API de menu implémentée
+✅ API de réservation de table implémentée
+✅ Enregistrement et authentification des utilisateurs
+✅ Tests unitaires inclus
+✅ Testable avec Insomnia REST
+
+
+================================================================================
+                       STRUCTURE DU PROJET
+================================================================================
+
+capstone_project/
+├── LittleLemon/              # Configuration Django
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── restaurant/               # Application principale
+│   ├── models.py            # Modèles Menu et Booking
+│   ├── views.py             # Vues API
+│   ├── serializers.py       # Serializers DRF
+│   ├── urls.py              # Routes URL
+│   ├── admin.py             # Configuration Admin
+│   ├── tests.py             # Tests unitaires
+│   └── templates/
+│       └── index.html       # Page HTML statique
+├── manage.py
+├── README.txt               # Documentation
+├── requirements.txt
+└── .gitignore
+
+
+================================================================================
+                         POUR GITHUB
+================================================================================
+
+1. Initialisez Git :
+   git init
+
+2. Ajoutez tous les fichiers :
+   git add .
+
+3. Commitez :
+   git commit -m "Initial commit - Little Lemon Capstone Project"
+
+4. Créez un repo sur GitHub
+
+5. Ajoutez le remote :
+   git remote add origin <votre-url-github>
+
+6. Poussez le code :
+   git push -u origin main
+
+
+⚠️ IMPORTANT : Vérifiez que README.txt est bien dans le repo !
+
+
+================================================================================
+                      PROBLÈMES COURANTS
+================================================================================
+
+Problème : "python: command not found"
+Solution : Utilisez python3
+   python3 manage.py runserver
+
+Problème : "django: No module named django"
+Solution : Installez Django
+   pip install django djangorestframework
+
+Problème : "Table doesn't exist"
+Solution : Exécutez les migrations
+   python manage.py makemigrations
+   python manage.py migrate
+
+Problème : "Unauthorized" dans Insomnia
+Solution : Vérifiez le header Authorization
+   Authorization: Token <votre-token>
+
+
+================================================================================
+                           SUCCÈS !
+================================================================================
+
+Votre projet est prêt pour :
+✅ Les tests unitaires
+✅ Les tests avec Insomnia
+✅ La soumission sur GitHub
+✅ L'évaluation par les pairs
+
+Bon courage ! 🚀
+
+================================================================================

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Lemon - API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #495E57 0%, #F4CE14 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 800px;
+            width: 90%;
+        }
+        h1 {
+            color: #495E57;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .subtitle {
+            color: #F4CE14;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .api-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .api-info h2 {
+            color: #495E57;
+            margin-bottom: 1rem;
+        }
+        .endpoint {
+            background: white;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-left: 4px solid #F4CE14;
+            border-radius: 5px;
+        }
+        .endpoint code {
+            color: #495E57;
+            font-weight: bold;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .feature {
+            background: #495E57;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .feature h3 {
+            color: #F4CE14;
+            margin-bottom: 0.5rem;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #F4CE14;
+            color: #495E57;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0.5rem;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍋 Little Lemon</h1>
+        <p class="subtitle">Restaurant API - Capstone Project</p>
+        
+        <div class="api-info">
+            <h2>Available API Endpoints</h2>
+            
+            <div class="endpoint">
+                <strong>Registration:</strong><br>
+                <code>POST /api/registration/</code>
+                <p>Register a new user account</p>
+            </div>
+            
+            <div class="endpoint">
+                <strong>Authentication:</strong><br>
+                <code>POST /api-token-auth/</code>
+                <p>Get authentication token</p>
+            </div>
+            
+            <div class="endpoint">
+                <strong>Menu Items:</strong><br>
+                <code>GET/POST /api/menu/</code>
+                <p>List all menu items or create a new one</p>
+            </div>
+            
+            <div class="endpoint">
+                <strong>Single Menu Item:</strong><br>
+                <code>GET/PUT/DELETE /api/menu/{id}/</code>
+                <p>View, update, or delete a specific menu item</p>
+            </div>
+            
+            <div class="endpoint">
+                <strong>Bookings:</strong><br>
+                <code>GET/POST /api/bookings/</code>
+                <p>List all bookings or create a new booking</p>
+            </div>
+            
+            <div class="endpoint">
+                <strong>Single Booking:</strong><br>
+                <code>GET/PUT/DELETE /api/bookings/{id}/</code>
+                <p>View, update, or delete a specific booking</p>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>✅ RESTful API</h3>
+                <p>Full CRUD operations</p>
+            </div>
+            <div class="feature">
+                <h3>🔐 Secure</h3>
+                <p>Token authentication</p>
+            </div>
+            <div class="feature">
+                <h3>📝 Documented</h3>
+                <p>Clear API structure</p>
+            </div>
+            <div class="feature">
+                <h3>🧪 Tested</h3>
+                <p>Unit tests included</p>
+            </div>
+        </div>
+        
+        <div class="cta">
+            <a href="/admin/" class="btn">Django Admin</a>
+            <a href="/api/menu/" class="btn">View Menu API</a>
+            <a href="/api/bookings/" class="btn">View Bookings API</a>
+        </div>
+    </div>
+</body>
+</html>
