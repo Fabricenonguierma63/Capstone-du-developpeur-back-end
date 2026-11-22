@@ -1,297 +1,248 @@
-# Little Lemon Restaurant - Back-End Capstone Project
+# Little Lemon Restaurant – Application de réservation de tables
 
-## Project Description
+Une application web développée avec React permettant de réserver des tables au restaurant Little Lemon. Ce projet met en pratique les bonnes pratiques modernes du développement React, notamment la validation des formulaires, l'accessibilité, le design adaptatif et les tests unitaires complets.
 
-This is a Django-based REST API for the Little Lemon restaurant, featuring table booking management and menu management with user authentication.
+## Présentation du projet
 
-## Features
+Cette application permet aux clients de réserver une table au restaurant Little Lemon grâce à une interface web intuitive, accessible et adaptée à tous les types d'appareils.
 
-- ✅ Django framework serving static HTML content
-- ✅ RESTful API for menu and table bookings
-- ✅ User registration and token-based authentication
-- ✅ MySQL/SQLite database support
-- ✅ Comprehensive unit tests
-- ✅ Full CRUD operations
-- ✅ Testable with Insomnia REST client
+## Fonctionnalités
+
+- **Design adaptatif (Responsive Design)** : fonctionne parfaitement sur ordinateur, tablette et téléphone mobile.
+- **Accessibilité (WCAG 2.1 AA)** : navigation complète au clavier, attributs ARIA et compatibilité avec les lecteurs d'écran.
+- **Validation des formulaires** : validation complète côté client avec des messages d'erreur explicites.
+- **Tests unitaires** : couverture élevée des tests avec Jest et React Testing Library.
+- **Interface utilisateur moderne (UI/UX)** : conception épurée et intuitive respectant les bonnes pratiques.
+- **React Router** : navigation entre plusieurs pages.
+- **Gestion des états** : utilisation de `useReducer` pour gérer les créneaux horaires disponibles.
 
 ## Installation
 
-### Prerequisites
-- Python 3.8+
-- pip
+### Prérequis
+
+- Node.js (version 14 ou supérieure)
+- npm ou yarn
 - Git
 
-### Setup Instructions
+### Étapes d'installation
 
-1. **Clone the repository**
+**1. Cloner le dépôt**
+
 ```bash
 git clone <your-repo-url>
-cd capstone_project
+cd little-lemon-react
 ```
 
-2. **Install dependencies**
+**2. Installer les dépendances**
+
 ```bash
-pip install django djangorestframework djoser
+npm install
 ```
 
-3. **Run migrations**
+**3. Démarrer le serveur de développement**
+
 ```bash
-python manage.py makemigrations
-python manage.py migrate
+npm start
 ```
 
-4. **Create superuser (optional)**
+L'application sera accessible à l'adresse suivante : [http://localhost:3000](http://localhost:3000).
+
+## Exécution des tests
+
 ```bash
-python manage.py createsuperuser
+# Exécuter tous les tests
+npm test
+
+# Exécuter les tests avec rapport de couverture
+npm test -- --coverage
+
+# Exécuter les tests en mode surveillance
+npm test -- --watch
 ```
 
-5. **Run the development server**
+## Préparation pour la production
+
 ```bash
-python manage.py runserver
+npm run build
 ```
 
-6. **Access the application**
-- Home: http://127.0.0.1:8000/
-- Admin: http://127.0.0.1:8000/admin/
+Cette commande génère une version optimisée de l'application pour la production dans le dossier `build`.
 
-## API Endpoints (For Peer Review Testing)
+## Structure du projet
 
-### Authentication Endpoints
-
-```
-POST /auth/users/
-```
-Register a new user
-- Body: `{"username": "testuser", "email": "test@test.com", "password": "testpass123"}`
-
-```
-POST /auth/token/login/
-```
-Login and obtain authentication token
-- Body: `{"username": "testuser", "password": "testpass123"}`
-- Response: `{"auth_token": "your_token_here"}`
-
-```
-POST /auth/token/logout/
-```
-Logout (invalidate token)
-- Header: `Authorization: Token your_token_here`
-
-### User Registration Endpoint
-
-```
-POST /api/registration/
-```
-Alternative user registration endpoint
-- Body: `{"username": "newuser", "email": "new@test.com", "password": "pass123"}`
-
-### Menu API Endpoints
-
-```
-GET /api/menu/
-```
-List all menu items (public access)
-
-```
-POST /api/menu/
-```
-Create a new menu item (authentication required)
-- Header: `Authorization: Token your_token_here`
-- Body: `{"title": "Pizza", "price": 12.99, "inventory": 10}`
-
-```
-GET /api/menu/{id}/
-```
-Get details of a single menu item
-- Header: `Authorization: Token your_token_here`
-
-```
-PUT /api/menu/{id}/
-```
-Update a menu item (authentication required)
-- Header: `Authorization: Token your_token_here`
-- Body: `{"title": "Updated Pizza", "price": 13.99, "inventory": 15}`
-
-```
-DELETE /api/menu/{id}/
-```
-Delete a menu item (authentication required)
-- Header: `Authorization: Token your_token_here`
-
-### Booking API Endpoints
-
-```
-GET /api/bookings/
-```
-List all table bookings (authentication required)
-- Header: `Authorization: Token your_token_here`
-
-```
-POST /api/bookings/
-```
-Create a new table booking (authentication required)
-- Header: `Authorization: Token your_token_here`
-- Body: `{"name": "John Doe", "no_of_guests": 4, "booking_date": "2024-12-31T19:00:00Z"}`
-
-```
-GET /api/bookings/{id}/
-```
-Get details of a single booking
-- Header: `Authorization: Token your_token_here`
-
-```
-PUT /api/bookings/{id}/
-```
-Update a booking (authentication required)
-- Header: `Authorization: Token your_token_here`
-- Body: `{"name": "John Updated", "no_of_guests": 5, "booking_date": "2024-12-31T20:00:00Z"}`
-
-```
-DELETE /api/bookings/{id}/
-```
-Delete a booking (authentication required)
-- Header: `Authorization: Token your_token_here`
-
-## Testing with Insomnia
-
-### Step 1: Register a User
-- Method: POST
-- URL: `http://127.0.0.1:8000/auth/users/`
-- Body (JSON):
-```json
-{
-  "username": "testuser",
-  "email": "test@example.com",
-  "password": "testpass123"
-}
+```text
+little-lemon-react/
+├── public/
+│   └── index.html               # Modèle HTML
+├── src/
+│   ├── components/              # Composants réutilisables
+│   │   ├── Header.js            # En-tête et navigation
+│   │   ├── Footer.js            # Pied de page
+│   │   └── BookingForm.js       # Formulaire de réservation
+│   ├── pages/                   # Composants des pages
+│   │   ├── Home.js              # Page d'accueil
+│   │   ├── Reservations.js      # Page de réservation
+│   │   └── ConfirmedBooking.js  # Page de confirmation
+│   ├── utils/                   # Fonctions utilitaires
+│   │   └── validation.js        # Logique de validation des formulaires
+│   ├── __tests__/               # Fichiers de tests
+│   │   └── BookingForm.test.js  # Tests complets du formulaire
+│   ├── App.js                   # Composant principal
+│   ├── App.css                  # Feuilles de style
+│   ├── index.js                 # Point d'entrée de l'application
+│   └── index.css                # Styles globaux
+├── package.json                 # Dépendances et scripts
+└── README.md                    # Documentation du projet
 ```
 
-### Step 2: Login
-- Method: POST
-- URL: `http://127.0.0.1:8000/auth/token/login/`
-- Body (JSON):
-```json
-{
-  "username": "testuser",
-  "password": "testpass123"
-}
-```
-- Copy the `auth_token` from the response
+## Choix de conception
 
-### Step 3: Test Protected Endpoints
-For all protected endpoints, add this header:
-- Header: `Authorization`
-- Value: `Token your_token_here`
+### Palette de couleurs
 
-### Example: Create a Booking
-- Method: POST
-- URL: `http://127.0.0.1:8000/api/bookings/`
-- Header: `Authorization: Token your_token_here`
-- Body (JSON):
-```json
-{
-  "name": "Jane Smith",
-  "no_of_guests": 6,
-  "booking_date": "2024-12-31T19:30:00Z"
-}
-```
+- **Couleur principale** : `#495E57` (Vert)
+- **Couleur secondaire** : `#F4CE14` (Jaune)
+- **Arrière-plan** : `#EDEFEE` (Gris clair)
+- **Couleur de mise en évidence** : `#EE9972` (Pêche)
 
-## Running Tests
+### Typographie
 
-Run all unit tests:
-```bash
-python manage.py test
-```
+- **Police utilisée** : Karla (Google Fonts).
+- Police sans empattement, claire et lisible, optimisée pour une utilisation sur le Web.
 
-Run specific test module:
-```bash
-python manage.py test LittleLemonAPI.tests
-```
+### Fonctionnalités d'accessibilité
 
-## Database Configuration
+- Utilisation des éléments HTML5 sémantiques.
+- Attributs ARIA sur tous les éléments interactifs.
+- Prise en charge de la navigation au clavier.
+- Indicateurs visuels de mise au point (Focus).
+- Messages d'erreur utilisant `role="alert"`.
+- Contrastes élevés conformes aux exigences WCAG AA.
+- Taille du texte adaptée aux différents appareils.
 
-### Default (SQLite)
-The project uses SQLite by default. No additional configuration needed.
+## Validation des formulaires
 
-### MySQL (Optional)
-To use MySQL, update `DATABASES` in `settings.py`:
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'littlelemon',
-        'USER': 'root',
-        'PASSWORD': 'your_password',
-        'HOST': 'localhost',
-        'PORT': '3306',
-    }
-}
-```
+Le formulaire de réservation intègre plusieurs mécanismes de validation.
 
-Then install MySQL client:
-```bash
-pip install mysqlclient
-```
+### Validation de la date
 
-## Project Structure
+- Champ obligatoire.
+- La date doit être ultérieure à la date actuelle.
+- Les dates passées ne peuvent pas être sélectionnées.
 
-```
-capstone_project/
-├── LittleLemon/           # Project configuration
-│   ├── settings.py        # Django settings
-│   ├── urls.py            # Main URL routing
-│   └── wsgi.py            # WSGI configuration
-├── LittleLemonAPI/        # Main application
-│   ├── models.py          # Database models (Menu, Booking)
-│   ├── serializers.py     # DRF serializers
-│   ├── views.py           # API views
-│   ├── urls.py            # API URL routing
-│   ├── admin.py           # Django admin configuration
-│   └── tests/             # Unit tests
-│       └── __init__.py    # Test cases
-├── templates/             # HTML templates
-│   ├── index.html         # Home page
-│   └── about.html         # About page
-├── static/                # Static files (CSS, JS, images)
-├── manage.py              # Django management script
-└── README.md              # This file
-```
+### Validation de l'heure
 
-## Models
+- Champ obligatoire.
+- Sélection parmi les créneaux horaires disponibles.
 
-### Menu Model
-- `title`: CharField (max 255 characters)
-- `price`: DecimalField (10 digits, 2 decimal places)
-- `inventory`: IntegerField
+### Validation du nombre de personnes
 
-### Booking Model
-- `name`: CharField (max 255 characters)
-- `no_of_guests`: IntegerField
-- `booking_date`: DateTimeField
+- Champ obligatoire.
+- Minimum : 1 personne.
+- Maximum : 10 personnes.
+- La valeur doit être un nombre valide.
 
-## Technologies Used
+### Validation du nom
 
-- Django 4.2+
-- Django REST Framework
-- Djoser (Authentication)
-- SQLite/MySQL
-- Python 3.8+
+- Champ obligatoire.
+- Minimum de 2 caractères.
 
-## Peer Review Checklist
+### Validation de l'adresse e-mail
 
-- ✅ Django serves static HTML content
-- ✅ Code stored in GitHub repository
-- ✅ Backend connects to database (SQLite/MySQL)
-- ✅ Menu API implemented
-- ✅ Booking API implemented
-- ✅ User registration and authentication configured
-- ✅ Unit tests included
-- ✅ API testable with Insomnia REST client
+- Champ obligatoire.
+- L'adresse doit respecter un format e-mail valide.
 
-## Author
+Toutes les validations affichent des messages d'erreur clairs et utiles afin de guider les utilisateurs.
 
-Back-End Developer Capstone Project
+## Stratégie de tests
 
-## License
+### Tests unitaires
 
-This project is for educational purposes as part of the Back-End Developer Certificate program.
+- Tests du rendu des composants.
+- Tests de validation des formulaires.
+- Tests des interactions avec les utilisateurs.
+- Tests d'accessibilité.
+- Gestion des cas particuliers.
+
+### Couverture des tests
+
+- Composant du formulaire : 100 %.
+- Fonctions utilitaires de validation : 100 %.
+- Interactions des utilisateurs : couverture complète.
+
+## Points de rupture du design adaptatif
+
+- **Ordinateur** : 1 200 px et plus.
+- **Tablette** : de 768 px à 1 199 px.
+- **Téléphone mobile** : moins de 768 px.
+
+## Compatibilité avec les navigateurs
+
+- Chrome (dernière version).
+- Firefox (dernière version).
+- Safari (dernière version).
+- Edge (dernière version).
+
+## Gestion des cas particuliers
+
+1. **Accès direct à la page de confirmation** : l'utilisateur est redirigé vers le formulaire de réservation.
+2. **Soumission d'un formulaire invalide** : la soumission est bloquée et les erreurs sont affichées.
+3. **Champs vides** : des messages de validation explicites sont présentés.
+4. **Types de données invalides** : des messages d'erreur adaptés au type de données sont affichés.
+5. **Valeurs hors limites** : les valeurs non autorisées sont détectées et des messages explicatifs sont présentés.
+
+## Qualité du code
+
+- **Conventions de nommage claires** : utilisation de noms explicites pour les variables et les fonctions.
+- **Commentaires** : documentation des principales fonctions selon le format JSDoc.
+- **Structure des composants** : respect du principe de responsabilité unique.
+- **Fonctions utilitaires réutilisables** : séparation de la logique de validation.
+- **Formatage cohérent** : configuration d'ESLint.
+
+## Optimisation des performances
+
+- Découpage du code avec React Router.
+- Optimisation des rendus des composants.
+- Utilisation d'un nombre limité de dépendances.
+- Optimisations de la compilation pour la production.
+
+## Déploiement
+
+Cette application peut être déployée sur plusieurs plateformes :
+
+- **Netlify** : exécuter `npm run build`, puis déposer le dossier `build` sur la plateforme.
+- **Vercel** : connecter le dépôt GitHub pour bénéficier des déploiements automatiques.
+- **GitHub Pages** : utiliser le paquet `gh-pages`.
+- **Tout autre hébergement statique** : téléverser le contenu du dossier `build`.
+
+## Licence
+
+Ce projet a été réalisé à des fins pédagogiques dans le cadre du programme de certification Front-End Developer.
+
+## Développement
+
+### Scripts disponibles
+
+- `npm start` : démarrer le serveur de développement.
+- `npm test` : exécuter les tests.
+- `npm run build` : compiler l'application pour la production.
+- `npm run eject` : éjecter la configuration de Create React App (opération irréversible).
+
+### Améliorations futures
+
+- Intégration d'une API côté serveur (Backend).
+- Vérification en temps réel de la disponibilité des tables.
+- Système de confirmation des réservations par e-mail.
+- Intégration d'un système de paiement.
+- Tableau de bord pour la gestion des réservations.
+
+## Contribution
+
+Ce projet est un projet pédagogique destiné à être évalué par des pairs. Les retours, remarques et suggestions d'amélioration sont les bienvenus.
+
+## Contact
+
+Pour toute question ou suggestion, veuillez utiliser la section Issues du dépôt GitHub.
+
+---
+
+**Développé avec React.**
